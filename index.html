@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Interactive LP Decision Guide | Suspected HSV Encephalitis</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="hero" id="top">
+    <nav class="topbar" aria-label="Page navigation">
+      <a href="#top" class="brand">LP Decision Guide</a>
+      <div class="navlinks">
+        <a href="#case">Case</a>
+        <a href="#nodes">Questions</a>
+        <a href="#summary">Summary</a>
+      </div>
+    </nav>
+
+    <div class="hero-grid">
+      <section class="hero-copy">
+        <p class="eyebrow">Unit 11 · Neurologic Disease</p>
+        <h1>When should we do lumbar puncture?</h1>
+        <p class="lede">
+          An interactive handout for following the clinical decision pathway in a patient with fever,
+          altered mental status, focal neurologic signs, and suspected encephalitis.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#case">Start with the case</a>
+          <button class="button ghost" id="reset-progress" type="button">Reset answers</button>
+        </div>
+      </section>
+
+      <aside class="case-snapshot" aria-label="Case snapshot">
+        <div class="monitor-line"></div>
+        <h2>Ms. Chang, 50F</h2>
+        <dl>
+          <div>
+            <dt>Problem</dt>
+            <dd>Fever + altered mental status</dd>
+          </div>
+          <div>
+            <dt>Key signs</dt>
+            <dd>Left facial twitching, left hemineglect</dd>
+          </div>
+          <div>
+            <dt>Clinical concern</dt>
+            <dd>CNS infection / encephalitis</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section class="section case-section" id="case">
+      <div class="section-kicker">Before CT and CSF</div>
+      <div class="two-column">
+        <div>
+          <h2>Use only what is known at the decision point.</h2>
+          <p>
+            This page mirrors the presentation sequence: each decision node asks a clinical question,
+            lets you choose an answer, then unlocks the explanation and next step.
+          </p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span>1 week</span>
+            <p>Cough, rhinorrhea, feverish sensation.</p>
+          </div>
+          <div class="timeline-item">
+            <span>3 days</span>
+            <p>Poor attention, somnolence, reduced speech.</p>
+          </div>
+          <div class="timeline-item">
+            <span>Exam</span>
+            <p>T 38.9 C, GCS E3V4M6, disorientation, left hemineglect, left perioral/periocular twitching.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="progress-strip" aria-label="Progress">
+      <div>
+        <span id="progress-count">0</span><span>/6 completed</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-bar"></div>
+      </div>
+    </section>
+
+    <section class="section nodes-section" id="nodes">
+      <div class="section-kicker">Clinical decision nodes</div>
+      <h2>A stepwise LP pathway</h2>
+
+      <article class="node" id="node-1" data-node="1">
+        <div class="node-header">
+          <span class="node-number">01</span>
+          <div>
+            <p class="node-label">Indication</p>
+            <h3>Is lumbar puncture indicated now?</h3>
+          </div>
+        </div>
+        <div class="quiz" data-answer="B">
+          <button data-choice="A">A. No. This is mainly a stroke workup.</button>
+          <button data-choice="B">B. Yes. Suspected CNS infection / encephalitis needs CSF.</button>
+          <button data-choice="C">C. Only after HSV PCR is positive in blood.</button>
+          <button data-choice="D">D. Only if neck stiffness is present.</button>
+        </div>
+        <div class="feedback" aria-live="polite"></div>
+        <div class="reveal">
+          <div class="answer-banner">Correct action: LP is diagnostically indicated.</div>
+          <p>
+            Fever plus altered mental status raises concern for CNS infection. Focal signs or seizure-like
+            activity further support suspected encephalitis. LP provides CSF for inflammation pattern,
+            Gram stain, culture, PCR, antibody studies, and treatment decisions.
+          </p>
+          <div class="mini-equation">
+            <span>Fever</span><b>+</b><span>AMS</span><b>+</b><span>Focal sign / seizure</span><b>=</b><strong>Suspected
+              encephalitis</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="node locked" id="node-2" data-node="2">
+        <div class="node-header">
+          <span class="node-number">02</span>
+          <div>
+            <p class="node-label">Safety screen</p>
+            <h3>Should neuroimaging be performed before LP?</h3>
+          </div>
+        </div>
+        <div class="quiz" data-answer="B">
+          <button data-choice="A">A. No. All suspected CNS infections should get immediate LP.</button>
+          <button data-choice="B">B. Yes. Altered mental status, focal sign, and possible seizure change LP
+            safety.</button>
+          <button data-choice="C">C. Yes, because CT already showed temporal swelling.</button>
+          <button data-choice="D">D. No. CT is never useful before LP.</button>
+        </div>
+        <div class="feedback" aria-live="polite"></div>
+        <div class="reveal">
+          <div class="answer-banner">Correct action: image first in this patient.</div>
+          <p>
+            The reason must come from information available before CT: altered mental status, left
+            hemineglect, and possible focal seizure. Do not justify this step using CT findings that are
+            not yet known.
+          </p>
+          <div class="flowchart" aria-label="Neuroimaging before LP flowchart">
+            <div class="flow-card start">Suspected meningitis / encephalitis</div>
+            <div class="flow-split">
+              <div class="flow-card danger">
+                Risk features present<br />
+                <small>focal sign · seizure · GCS decline · raised ICP signs</small>
+              </div>
+              <div class="flow-card safe">
+                No risk features<br />
+                <small>stable, alert, no focal sign</small>
+              </div>
+            </div>
+            <div class="flow-split">
+              <div class="flow-card">Neuroimaging first</div>
+              <div class="flow-card">Proceed to LP</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="node locked" id="node-3" data-node="3">
+        <div class="node-header">
+          <span class="node-number">03</span>
+          <div>
+            <p class="node-label">Contraindications</p>
+            <h3>Which finding would make LP unsafe or deferred?</h3>
+          </div>
+        </div>
+        <div class="quiz" data-answer="B">
+          <button data-choice="A">A. Platelet count 280 K/uL.</button>
+          <button data-choice="B">B. Respiratory compromise or shock.</button>
+          <button data-choice="C">C. Normal pupillary light reflex.</button>
+          <button data-choice="D">D. Fever alone.</button>
+        </div>
+        <div class="feedback" aria-live="polite"></div>
+        <div class="reveal">
+          <div class="answer-banner">Correct action: run a safety checklist.</div>
+          <div class="grid-list">
+            <div>
+              <h4>Herniation risk</h4>
+              <p>Mass lesion, severe edema, midline shift, posterior fossa lesion, papilledema, rapid deterioration.</p>
+            </div>
+            <div>
+              <h4>Procedure risk</h4>
+              <p>Shock, respiratory instability, uncontrolled seizures, coagulopathy, severe thrombocytopenia, LP-site
+                infection.</p>
+            </div>
+          </div>
+          <p>
+            Ms. Chang has acceptable platelets and no described shock, respiratory failure, or puncture-site
+            infection. Her neurologic risk features are why imaging is needed first.
+          </p>
+        </div>
+      </article>
+
+      <article class="node locked" id="node-4" data-node="4">
+        <div class="node-header">
+          <span class="node-number">04</span>
+          <div>
+            <p class="node-label">After CT</p>
+            <h3>CT is now available. Can we proceed to LP?</h3>
+          </div>
+        </div>
+        <div class="case-card">
+          CT shows right temporal lobe and insula hypodensity with brain swelling. No midline shift,
+          obstructive hydrocephalus, or herniation sign is described.
+        </div>
+        <div class="quiz" data-answer="B">
+          <button data-choice="A">A. No. Any brain swelling absolutely prohibits LP.</button>
+          <button data-choice="B">B. Yes, if no significant mass effect or herniation risk is present.</button>
+          <button data-choice="C">C. Only after HSV PCR returns.</button>
+          <button data-choice="D">D. Only if glucose is normal.</button>
+        </div>
+        <div class="feedback" aria-live="polite"></div>
+        <div class="reveal">
+          <div class="answer-banner">Correct action: proceed to LP if safe.</div>
+          <p>
+            Imaging before LP is meant to detect dangerous pressure-shift risk. Temporal/insular pathology
+            can support encephalitis, but it does not automatically prohibit LP when significant mass effect
+            and herniation risk are absent.
+          </p>
+          <p class="clinical-pearl">If LP is delayed for safety, empiric antibacterial / antiviral therapy should not be
+            delayed.</p>
+        </div>
+      </article>
+
+      <article class="node locked" id="node-5" data-node="5">
+        <div class="node-header">
+          <span class="node-number">05</span>
+          <div>
+            <p class="node-label">CSF interpretation</p>
+            <h3>What does this CSF pattern suggest?</h3>
+          </div>
+        </div>
+        <div class="lab-board" aria-label="CSF results">
+          <div><span>Opening pressure</span><strong>10 cm H2O</strong><small>normal</small></div>
+          <div><span>RBC</span><strong>217/uL</strong><small>elevated</small></div>
+          <div><span>WBC</span><strong>131/uL</strong><small>pleocytosis</small></div>
+          <div><span>Diff.</span><strong>L 128 / N 3</strong><small>lymphocytic</small></div>
+          <div><span>Protein</span><strong>244.9 mg/dL</strong><small>high</small></div>
+          <div><span>Glucose</span><strong>39 mg/dL</strong><small>low</small></div>
+        </div>
+        <div class="quiz" data-answer="B">
+          <button data-choice="A">A. Normal CSF.</button>
+          <button data-choice="B">B. CNS inflammation; HSV high on the list.</button>
+          <button data-choice="C">C. Pure metabolic encephalopathy.</button>
+          <button data-choice="D">D. CSF excludes infection.</button>
+        </div>
+        <div class="feedback" aria-live="polite"></div>
+        <div class="reveal">
+          <div class="answer-banner">Correct interpretation: integrate pattern with neuroanatomy.</div>
+          <p>
+            Lymphocytic pleocytosis, high protein, RBC elevation, fever, altered mental status, seizure-like
+            activity, and temporal/insular involvement make HSV encephalitis highly suspicious. Low glucose
+            broadens the differential, so bacterial, TB, and fungal workup remains appropriate.
+          </p>
+          <div class="workflow">
+            <span>Basic values</span><span>Cell differential</span><span>Pattern</span><span>Adjunct
+              tests</span><span>PCR / culture</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="node locked" id="node-6" data-node="6">
+        <div class="node-header">
+          <span class="node-number">06</span>
+          <div>
+            <p class="node-label">Further tests and treatment</p>
+            <h3>What should be sent, and should treatment wait?</h3>
+          </div>
+        </div>
+        <div class="quiz" data-answer="C">
+          <button data-choice="A">A. Wait for HSV PCR before starting acyclovir.</button>
+          <button data-choice="B">B. Send bacterial culture only.</button>
+          <button data-choice="C">C. Send HSV PCR and other indicated studies; start acyclovir early when HSV is
+            likely.</button>
+          <button data-choice="D">D. Stop all empiric treatment because Gram stain is negative.</button>
+        </div>
+        <div class="feedback" aria-live="polite"></div>
+        <div class="reveal">
+          <div class="answer-banner">Correct action: diagnostic and therapeutic tracks run in parallel.</div>
+          <div class="grid-list">
+            <div>
+              <h4>CSF tests</h4>
+              <p>HSV-1/2 PCR, bacterial culture, Gram stain, VZV/enterovirus PCR, multiplex panel, TB/fungal studies
+                when indicated.</p>
+            </div>
+            <div>
+              <h4>Treatment logic</h4>
+              <p>Start IV acyclovir when HSV encephalitis is high on the differential. Continue antibacterial coverage
+                until bacterial meningitis is reasonably excluded.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section summary-section locked" id="summary" data-summary>
+      <div class="section-kicker">Unlocked summary</div>
+      <h2>Final synthesis</h2>
+      <div class="summary-grid">
+        <div>
+          <h3>Why LP?</h3>
+          <p>Suspected encephalitis needs CSF to confirm inflammation and identify pathogens.</p>
+        </div>
+        <div>
+          <h3>Why imaging first?</h3>
+          <p>Before CT, altered mental status, focal sign, and possible seizure raise LP safety concerns.</p>
+        </div>
+        <div>
+          <h3>Why HSV?</h3>
+          <p>Temporal/insular lesion plus lymphocytic CSF, high protein, and RBC elevation strongly support HSV
+            encephalitis.</p>
+        </div>
+      </div>
+      <div class="takeaways">
+        <h3>Take-home messages</h3>
+        <ol>
+          <li>LP is a diagnostic cornerstone in suspected CNS infection, but safety comes first.</li>
+          <li>Neuroimaging before LP is selective, not routine.</li>
+          <li>CSF interpretation should be pattern-based and integrated with clinical neuroanatomy.</li>
+          <li>When HSV encephalitis is suspected, send HSV PCR and start acyclovir early.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section references">
+      <div class="section-kicker">References</div>
+      <p>National Institute for Health and Care Excellence. (2024). <i>Meningitis (bacterial) and meningococcal disease:
+          Recognition, diagnosis and management</i> (NICE Guideline NG240).</p>
+      <p>Tunkel, A. R., et al. (2004). Practice guidelines for the management of bacterial meningitis. <i>Clinical
+          Infectious Diseases, 39</i>(9), 1267-1284.</p>
+      <p>Tunkel, A. R., et al. (2008). The management of encephalitis: Clinical practice guidelines by the Infectious
+        Diseases Society of America. <i>Clinical Infectious Diseases, 47</i>(3), 303-327.</p>
+      <p>World Health Organization. (2025). <i>WHO guidelines on meningitis diagnosis, treatment and care</i>.</p>
+      <p>Tyler, K. L. (2018). Acute viral encephalitis. <i>The New England Journal of Medicine, 379</i>(6), 557-566.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
